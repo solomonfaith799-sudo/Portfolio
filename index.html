@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; img-src * data: blob:; font-src *; style-src 'self' 'unsafe-inline';"/>
+<title>Burabari Faith Solomon | Virtual Assistant</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{--navy:#0a1628;--navy2:#112240;--accent:#c9a84c;--accent2:#e8c97a;--light:#ccd6f6;--muted:#8892b0;--white:#e6f1ff;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Segoe UI',sans-serif;background:var(--navy);color:var(--light);line-height:1.6;}
+  nav{position:fixed;top:0;width:100%;background:rgba(10,22,40,.95);backdrop-filter:blur(10px);z-index:100;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(201,168,76,.2);}
+  .logo{font-size:1.1rem;font-weight:700;color:var(--accent);letter-spacing:1px;}
+  .nav-links{display:flex;gap:2rem;list-style:none;}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:.9rem;transition:.3s;}
+  .nav-links a:hover{color:var(--accent);}
+  #hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:6rem 2rem 4rem;background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);position:relative;overflow:hidden;}
+  #hero::before{content:'';position:absolute;width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,.07) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);}
+  .hero-content{position:relative;z-index:1;}
+  .hero-tag{color:var(--accent);font-size:.85rem;letter-spacing:6px;text-transform:uppercase;margin-bottom:1.5rem;}
+  .hero-name{font-size:clamp(3rem,7vw,5.5rem);font-weight:900;color:var(--white);line-height:1.05;margin-bottom:1.2rem;letter-spacing:-1px;text-shadow:0 4px 30px rgba(201,168,76,.15);}
+  .hero-title{font-size:clamp(1rem,2.5vw,1.3rem);color:var(--accent);font-weight:400;margin-bottom:1.8rem;letter-spacing:3px;text-transform:uppercase;}
+  .hero-divider{width:60px;height:2px;background:linear-gradient(90deg,var(--accent),transparent);margin:0 auto 1.8rem;}
+  .hero-sub{color:var(--muted);font-size:1.05rem;max-width:520px;margin:0 auto 3rem;line-height:1.8;}
+  .btn{display:inline-block;padding:1rem 2.2rem;background:transparent;border:1.5px solid var(--accent);color:var(--accent);border-radius:3px;text-decoration:none;font-size:.85rem;letter-spacing:2px;text-transform:uppercase;transition:.3s;cursor:pointer;}
+  .btn:hover{background:var(--accent);color:var(--navy);transform:translateY(-3px);box-shadow:0 10px 30px rgba(201,168,76,.2);}
+  .btn-filled{background:var(--accent);color:var(--navy);margin-left:1.2rem;font-weight:700;}
+  .btn-filled:hover{background:var(--accent2);border-color:var(--accent2);}
+  section{padding:6rem 2rem;}
+  .container{max-width:1100px;margin:0 auto;}
+  .section-label{color:var(--accent);font-size:.8rem;letter-spacing:4px;text-transform:uppercase;margin-bottom:.5rem;}
+  .section-title{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:700;color:var(--white);margin-bottom:1rem;}
+  .section-line{width:60px;height:3px;background:var(--accent);margin-bottom:3rem;}
+  #about{background:var(--navy2);}
+  .about-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:4rem;align-items:center;}
+  .about-img-wrap{position:relative;}
+  .about-img-box{width:100%;aspect-ratio:3/4;border-radius:8px;border:2px solid rgba(201,168,76,.3);overflow:hidden;position:relative;}
+  .about-img-box img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;}
+  .about-img-box::after{content:'';position:absolute;top:16px;left:16px;right:-16px;bottom:-16px;border:2px solid rgba(201,168,76,.2);border-radius:8px;z-index:-1;}
+  .about-text p{color:var(--muted);margin-bottom:1.2rem;font-size:1rem;}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem;}
+  .stat{text-align:center;padding:1.5rem 1rem;border:1px solid rgba(201,168,76,.2);border-radius:6px;background:rgba(201,168,76,.03);}
+  .stat-num{font-size:2rem;font-weight:800;color:var(--accent);}
+  .stat-label{font-size:.8rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-top:.3rem;}
+  #portfolio{background:var(--navy);}
+  .filter-btns{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2.5rem;}
+  .filter-btn{padding:.5rem 1.2rem;border:1px solid rgba(201,168,76,.3);background:transparent;color:var(--muted);border-radius:4px;cursor:pointer;font-size:.85rem;transition:.3s;}
+  .filter-btn.active,.filter-btn:hover{border-color:var(--accent);color:var(--accent);background:rgba(201,168,76,.08);}
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem;}
+  .project-card{background:var(--navy2);border:1px solid rgba(201,168,76,.1);border-radius:8px;overflow:hidden;transition:.3s;}
+  .project-card:hover{transform:translateY(-6px);border-color:rgba(201,168,76,.4);box-shadow:0 20px 40px rgba(0,0,0,.3);}
+  .project-img{height:180px;overflow:hidden;background:linear-gradient(135deg,#1a2f55,#0d1f3c);}
+  .project-img img{width:100%;height:100%;object-fit:cover;display:block;}
+  .project-img-grid{height:180px;display:grid;grid-template-columns:1fr 1fr;gap:2px;overflow:hidden;background:linear-gradient(135deg,#1a2f55,#0d1f3c);}
+  .project-img-grid img{width:100%;height:180px;object-fit:cover;display:block;}
+  .project-body{padding:1.5rem;}
+  .project-tag{font-size:.75rem;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:.5rem;}
+  .project-title{font-size:1.1rem;font-weight:600;color:var(--white);margin-bottom:.5rem;}
+  .project-desc{font-size:.9rem;color:var(--muted);}
+  .project-link{display:inline-block;margin-top:1rem;font-size:.85rem;color:var(--accent);text-decoration:none;letter-spacing:.5px;}
+  .project-link:hover{text-decoration:underline;}
+  #services{background:var(--navy2);}
+  .services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.5rem;}
+  .service-card{padding:2rem 1.5rem;border:1px solid rgba(201,168,76,.15);border-radius:8px;background:rgba(201,168,76,.02);transition:.3s;}
+  .service-card:hover{border-color:var(--accent);background:rgba(201,168,76,.05);transform:translateY(-4px);}
+  .service-icon{font-size:2.5rem;margin-bottom:1.2rem;}
+  .service-title{font-size:1.1rem;font-weight:600;color:var(--white);margin-bottom:.7rem;}
+  .service-desc{font-size:.9rem;color:var(--muted);}
+  #contact{background:var(--navy);}
+  .contact-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:4rem;align-items:start;}
+  .contact-info h3{font-size:1.3rem;color:var(--white);margin-bottom:1rem;}
+  .contact-info p{color:var(--muted);font-size:.95rem;margin-bottom:2rem;}
+  .contact-item{display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem;}
+  .contact-icon{width:44px;height:44px;border:1px solid rgba(201,168,76,.3);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+  .contact-text{font-size:.9rem;color:var(--muted);}
+  .contact-text strong{color:var(--light);display:block;font-size:.85rem;margin-bottom:.1rem;}
+  form{display:flex;flex-direction:column;gap:1.2rem;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;}
+  input,textarea{width:100%;padding:.9rem 1.1rem;background:var(--navy2);border:1px solid rgba(201,168,76,.2);border-radius:6px;color:var(--light);font-size:.95rem;font-family:inherit;transition:.3s;outline:none;}
+  input:focus,textarea:focus{border-color:var(--accent);}
+  textarea{resize:vertical;min-height:140px;}
+  input::placeholder,textarea::placeholder{color:var(--muted);}
+  .submit-btn{padding:1rem 2rem;background:var(--accent);color:var(--navy);border:none;border-radius:6px;font-size:.95rem;font-weight:700;cursor:pointer;letter-spacing:.5px;transition:.3s;}
+  .submit-btn:hover{background:var(--accent2);transform:translateY(-2px);}
+  footer{background:var(--navy2);border-top:1px solid rgba(201,168,76,.1);padding:2rem;text-align:center;}
+  footer p{color:var(--muted);font-size:.85rem;}
+  footer span{color:var(--accent);}
+  @media(max-width:768px){.about-grid,.contact-grid{grid-template-columns:1fr;}.form-row{grid-template-columns:1fr;}.nav-links{display:none;}.stats{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">BFS</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-content">
+    <p class="hero-tag">Welcome to my portfolio</p>
+    <h1 class="hero-name">Burabari Faith<br/>Solomon</h1>
+    <p class="hero-title">Executive &amp; Administrative Virtual Assistant</p>
+    <div class="hero-divider"></div>
+    <p class="hero-sub">Helping executives and businesses stay organized, efficient, and focused — remotely and reliably.</p>
+    <a href="#portfolio" class="btn">View My Work</a>
+    <a href="#contact" class="btn btn-filled">Hire Me</a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap">
+        <div class="about-img-box">
+          <img src="https://res.cloudinary.com/daveucqle/image/upload/v1772080622/IMG_1520_bpfm7h.jpg" alt="Burabari Faith Solomon"/>
+        </div>
+      </div>
+      <div class="about-text">
+        <p class="section-label">About Me</p>
+        <h2 class="section-title">Organized. Efficient.<br/>Always One Step Ahead.</h2>
+        <div class="section-line"></div>
+        <p>I'm Burabari Faith Solomon, a dedicated Executive and Administrative Virtual Assistant with a passion for helping busy professionals and growing businesses run smoothly. I specialize in managing schedules, streamlining operations, and handling the behind-the-scenes work that keeps things moving.</p>
+        <p>With a sharp eye for detail and a proactive mindset, I bring clarity and order to complex workflows — so you can focus on what truly matters.</p>
+        <p>I am committed to delivering high-quality, confidential, and timely support to every client I work with, no matter the industry or time zone.</p>
+        <div class="stats">
+          <div class="stat"><div class="stat-num">2+</div><div class="stat-label">Years Experience</div></div>
+          <div class="stat"><div class="stat-num">30+</div><div class="stat-label">Projects Done</div></div>
+          <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Client Satisfaction</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio">
+  <div class="container">
+    <p class="section-label">My Work</p>
+    <h2 class="section-title">Featured Projects</h2>
+    <div class="section-line"></div>
+    <div class="filter-btns">
+      <button class="filter-btn active" onclick="filterProjects('all',this)">All</button>
+      <button class="filter-btn" onclick="filterProjects('admin',this)">Admin Support</button>
+      <button class="filter-btn" onclick="filterProjects('exec',this)">Executive Support</button>
+      <button class="filter-btn" onclick="filterProjects('ops',this)">Operations</button>
+    </div>
+    <div class="projects-grid" id="projects-grid">
+
+      <div class="project-card" data-cat="exec">
+        <div class="project-img"><img src="https://res.cloudinary.com/daveucqle/image/upload/v1772080622/IMG_1520_bpfm7h.jpg" alt="Executive Calendar Management"/></div>
+        <div class="project-body">
+          <p class="project-tag">Executive Support</p>
+          <h3 class="project-title">Executive Calendar Management</h3>
+          <p class="project-desc">Managed complex multi-timezone calendars for a C-suite executive, coordinating meetings, travel, and priorities seamlessly.</p>
+        </div>
+      </div>
+
+      <div class="project-card" data-cat="admin">
+        <div class="project-img"><img src="https://res.cloudinary.com/daveucqle/image/upload/v1772082199/Screenshot_2026-02-26_06.02.29_czmbwi.png" alt="Document & Report Management"/></div>
+        <div class="project-body">
+          <p class="project-tag">Admin Support</p>
+          <h3 class="project-title">Document &amp; Report Management</h3>
+          <p class="project-desc">Created, formatted, and maintained critical business documents, reports, and presentations for a consulting firm.</p>
+          <a href="https://drive.google.com/drive/folders/1yGto2pFG6zMmWlubGkdGM_FU7SFo6KcH?usp=drive_link" target="_blank" class="project-link">Click Link →</a>
+        </div>
+      </div>
+
+      <div class="project-card" data-cat="ops">
+        <div class="project-img"><img src="https://res.cloudinary.com/daveucqle/image/upload/v1772087134/Screenshot_2026-02-26_07.16.37_rp8rpb.png" alt="Workflow Automation Setup"/></div>
+        <div class="project-body">
+          <p class="project-tag">Operations</p>
+          <h3 class="project-title">Workflow Automation Setup</h3>
+          <p class="project-desc">Designed and implemented task automation using tools like Notion and Zapier, cutting manual admin time by 40%.</p>
+        </div>
+      </div>
+
+      <div class="project-card" data-cat="admin">
+        <div class="project-img"><img src="https://res.cloudinary.com/daveucqle/image/upload/v1772082838/Screenshot_2026-02-26_06.13.04_ak4c9q.png" alt="Inbox & Communication Management"/></div>
+        <div class="project-body">
+          <p class="project-tag">Admin Support</p>
+          <h3 class="project-title">Inbox &amp; Communication Management</h3>
+          <p class="project-desc">Managed a high-volume executive inbox, drafting responses and ensuring zero important emails were missed.</p>
+          <a href="https://drive.google.com/drive/folders/1o9EK0CMkEeZtsr6dyc8k9ovbOV7u28ok?usp=drive_link" target="_blank" class="project-link">Click Link →</a>
+        </div>
+      </div>
+
+      <div class="project-card" data-cat="exec">
+        <div class="project-img"><img src="https://res.cloudinary.com/daveucqle/image/upload/v1772082838/Screenshot_2026-02-26_06.13.04_ak4c9q.png" alt="Travel & Itinerary Planning"/></div>
+        <div class="project-body">
+          <p class="project-tag">Executive Support</p>
+          <h3 class="project-title">Travel &amp; Itinerary Planning</h3>
+          <p class="project-desc">Coordinated end-to-end travel logistics including flights, hotels, and detailed itineraries for international business trips.</p>
+          <a href="https://docs.google.com/document/d/1sqfALq06r_PLI4HAokWpF6TLL0gSWYrHBtF9LzuvTKo/edit?usp=sharing" target="_blank" class="project-link">Click Link →</a>
+        </div>
+      </div>
+
+      <div class="project-card" data-cat="ops">
+        <div class="project-img-grid">
+          <img src="https://res.cloudinary.com/daveucqle/image/upload/v1772084935/Screenshot_2026-02-26_06.47.24_hfgzis.png" alt="Onboarding 1"/>
+          <img src="https://res.cloudinary.com/daveucqle/image/upload/v1772084964/Screenshot_2026-02-26_06.48.15_oj6quz.png" alt="Onboarding 2"/>
+        </div>
+        <div class="project-body">
+          <p class="project-tag">Operations</p>
+          <h3 class="project-title">Onboarding Process Design</h3>
+          <p class="project-desc">Designed and implemented a structured onboarding workflow for clients and staff, centralizing documentation, automating information collection, and reducing onboarding time from 2 weeks to 4 days.</p>
+        </div>
+      </div>
+
+      <div class="project-card" data-cat="ops">
+        <div class="project-img"><img src="https://res.cloudinary.com/daveucqle/image/upload/v1772087134/Screenshot_2026-02-26_07.16.37_rp8rpb.png" alt="Project Management Board"/></div>
+        <div class="project-body">
+          <p class="project-tag">Operations</p>
+          <h3 class="project-title">Project Management Board Implementation (Trello)</h3>
+          <p class="project-desc">Built and configured a fully structured Trello board system for task tracking, team collaboration, and project visibility — enabling seamless workflows and real-time progress monitoring across departments.</p>
+        </div>
+      </div>
+
+      <div class="project-card" data-cat="admin">
+        <div class="project-img-grid">
+          <img src="https://res.cloudinary.com/daveucqle/image/upload/v1772084935/Screenshot_2026-02-26_06.47.24_hfgzis.png" alt="CRM Setup 1"/>
+          <img src="https://res.cloudinary.com/daveucqle/image/upload/v1772084964/Screenshot_2026-02-26_06.48.15_oj6quz.png" alt="CRM Setup 2"/>
+        </div>
+        <div class="project-body">
+          <p class="project-tag">Admin Support</p>
+          <h3 class="project-title">CRM Setup &amp; Contact Management (HubSpot)</h3>
+          <p class="project-desc">Configured and managed a HubSpot CRM system, organizing contact databases, setting up pipelines, and streamlining client communication tracking for improved business relationships and sales visibility.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <p class="section-label">What I Offer</p>
+    <h2 class="section-title">Services</h2>
+    <div class="section-line"></div>
+    <div class="services-grid">
+      <div class="service-card"><div class="service-icon">📅</div><h3 class="service-title">Calendar &amp; Schedule Management</h3><p class="service-desc">Organizing and managing executive calendars, appointments, and meetings across time zones with precision.</p></div>
+      <div class="service-card"><div class="service-icon">📧</div><h3 class="service-title">Email &amp; Communication Management</h3><p class="service-desc">Handling high-volume inboxes, drafting professional correspondence, and ensuring timely follow-ups.</p></div>
+      <div class="service-card"><div class="service-icon">✈️</div><h3 class="service-title">Travel Coordination</h3><p class="service-desc">Planning and booking flights, hotels, and ground transport — with detailed itineraries for seamless travel.</p></div>
+      <div class="service-card"><div class="service-icon">📋</div><h3 class="service-title">Administrative Support</h3><p class="service-desc">Data entry, document preparation, file management, and all day-to-day administrative tasks handled efficiently.</p></div>
+      <div class="service-card"><div class="service-icon">⚙️</div><h3 class="service-title">Process &amp; Workflow Optimization</h3><p class="service-desc">Identifying inefficiencies and implementing systems and automation tools to streamline your operations.</p></div>
+      <div class="service-card"><div class="service-icon">🤝</div><h3 class="service-title">Meeting &amp; Event Coordination</h3><p class="service-desc">Scheduling, preparing agendas, taking minutes, and coordinating logistics for meetings and corporate events.</p></div>
+      <div class="service-card"><div class="service-icon">🎧</div><h3 class="service-title">Customer Service Support</h3><p class="service-desc">Providing prompt, professional, and empathetic support to clients and customers via email, chat, or phone — ensuring every interaction leaves a positive lasting impression.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <p class="section-label">Get In Touch</p>
+    <h2 class="section-title">Let's Work Together</h2>
+    <div class="section-line"></div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Ready to reclaim your time?</h3>
+        <p>Whether you need ongoing executive support or help with a specific project, I'd love to hear from you. Let's discuss how I can make your work life easier.</p>
+        <div class="contact-item"><div class="contact-icon">📧</div><div class="contact-text"><strong>Email</strong>burabarisolomon8@gmail.com</div></div>
+        <div class="contact-item"><div class="contact-icon">📍</div><div class="contact-text"><strong>Location</strong>Available Remotely · Worldwide</div></div>
+        <div class="contact-item"><div class="contact-icon">🕐</div><div class="contact-text"><strong>Response Time</strong>Within 24 hours</div></div>
+      </div>
+      <form onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <input type="text" placeholder="Your Name" required/>
+          <input type="email" placeholder="Your Email" required/>
+        </div>
+        <input type="text" placeholder="Subject"/>
+        <textarea placeholder="Tell me about your project or what you need help with..."></textarea>
+        <button type="submit" class="submit-btn">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <span>Burabari Faith Solomon</span> · Executive &amp; Administrative Virtual Assistant · Built with care.</p>
+</footer>
+
+<script>
+function filterProjects(cat,btn){document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.project-card').forEach(card=>{card.style.display=(cat==='all'||card.dataset.cat===cat)?'block':'none';});}
+function handleSubmit(e){e.preventDefault();const btn=e.target.querySelector('.submit-btn');btn.textContent='Message Sent! ✓';btn.style.background='#2ecc71';setTimeout(()=>{btn.textContent='Send Message';btn.style.background='';e.target.reset();},3000);}
+</script>
+</body>
+</html>
